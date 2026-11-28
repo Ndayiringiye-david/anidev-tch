@@ -234,6 +234,15 @@ The API is available under `/api/v1`.
 | `POST` | `/api/v1/auth/login` | Authenticate a user |
 | `GET` | `/api/v1/auth/me` | Return the authenticated user's profile |
 
+### Swagger Documentation
+
+With the backend running, open the interactive Swagger UI at:
+
+- <http://localhost:5000/api-docs>
+- OpenAPI JSON: <http://localhost:5000/api-docs.json>
+
+Protected endpoints use the `Bearer <token>` authorization scheme in Swagger.
+
 Send the access token when calling protected endpoints:
 
 ```text

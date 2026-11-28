@@ -3,11 +3,21 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
+import swaggerUi from 'swagger-ui-express';
 
 import routes from './routes/index.js';
 import { errorHandler } from './middleware/index.js';
+import swaggerSpec from './config/swagger.js';
 
 const app = express();
+
+// ── API documentation ───────────────────────────────────────────────────────
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+  customSiteTitle: 'AniDev TCH API Documentation',
+}));
+app.get('/api-docs.json', (req, res) => {
+  res.json(swaggerSpec);
+});
 
 // ── Security & request parsing ────────────────────────────────────────────────
 app.use(helmet());
