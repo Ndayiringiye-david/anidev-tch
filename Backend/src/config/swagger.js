@@ -1,4 +1,9 @@
 import swaggerJsdoc from 'swagger-jsdoc';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const configDirectory = dirname(fileURLToPath(import.meta.url));
+const routesDirectory = resolve(configDirectory, '../routes');
 
 const options = {
   definition: {
@@ -57,7 +62,7 @@ const options = {
       },
     },
   },
-  apis: ['./src/routes/*.js'],
+  apis: [`${routesDirectory.replaceAll('\\', '/')}/**/*.js`],
 };
 
 export default swaggerJsdoc(options);
