@@ -39,6 +39,11 @@
   transform: translateY(-3px);
 }
 
+:global(html[data-theme='dark']) .partner,
+:global(html[data-theme='dark']) .partner:hover {
+  color: #ffffff;
+}
+
 .badge {
   display: flex;
   width: 3.75rem;
